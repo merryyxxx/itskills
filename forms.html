@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Registration - IT Skills Training Nepal</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .logo {
+      width: 120px;
+      height: auto;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .header h2 {
+      color: #2c3e50;
+      font-size: 2.2em;
+      font-weight: 700;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header p {
+      color: #7f8c8d;
+      font-size: 1.1em;
+      font-weight: 400;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+      position: relative;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #34495e;
+      font-size: 0.95em;
+    }
+
+    input[type="text"], 
+    input[type="tel"], 
+    input[type="email"],
+    select {
+      width: 100%;
+      padding: 15px 18px;
+      border: 2px solid #e1e8ed;
+      border-radius: 12px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background: #fff;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      transform: translateY(-2px);
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 20px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      padding: 12px 20px;
+      border: 2px solid #e1e8ed;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+      background: #fff;
+      flex: 1;
+      min-width: 120px;
+      justify-content: center;
+    }
+
+    .radio-option:hover {
+      border-color: #667eea;
+      background: #f8f9ff;
+    }
+
+    .radio-option input[type="radio"] {
+      margin-right: 8px;
+      width: auto;
+    }
+
+    .radio-option input[type="radio"]:checked + .radio-label {
+      color: #667eea;
+      font-weight: 600;
+    }
+
+    .radio-option:has(input:checked) {
+      border-color: #667eea;
+      background: #f8f9ff;
+      box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+    }
+
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .course-option {
+      position: relative;
+      cursor: pointer;
+    }
+
+    .course-card {
+      padding: 20px;
+      border: 2px solid #e1e8ed;
+      border-radius: 12px;
+      text-align: center;
+      transition: all 0.3s ease;
+      background: #fff;
+      height: 100%;
+    }
+
+    .course-card:hover {
+      border-color: #667eea;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .course-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .course-option input[type="radio"]:checked + .course-card {
+      border-color: #667eea;
+      background: linear-gradient(135deg, #f8f9ff, #fff);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);
+    }
+
+    .course-icon {
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .course-name {
+      font-weight: 600;
+      color: #2c3e50;
+    }
+
+    .custom-course-input {
+      margin-top: 15px;
+      display: none;
+      animation: slideDown 0.3s ease-out;
+    }
+
+    .custom-course-input.show {
+      display: block;
+    }
+
+    .custom-course-input input {
+      width: 100%;
+      padding: 15px 18px;
+      border: 2px solid #e1e8ed;
+      border-radius: 12px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background: #fff;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 30px;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+    }
+
+    .submit-btn:active {
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .submit-btn .loading {
+      display: none;
+    }
+
+    .submit-btn.submitting .loading {
+      display: inline;
+    }
+
+    .submit-btn.submitting .btn-text {
+      display: none;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .success-message {
+      display: none;
+      background: linear-gradient(135deg, #2ecc71, #27ae60);
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      margin-top: 20px;
+      font-weight: 600;
+    }
+
+    .error-message {
+      display: none;
+      background: linear-gradient(135deg, #e74c3c, #c0392b);
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      margin-top: 20px;
+      font-weight: 600;
+    }
+
+    .required {
+      color: #e74c3c;
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 25px;
+        margin: 10px;
+      }
+      
+      .course-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .radio-group {
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      .radio-option {
+        min-width: auto;
+      }
+
+      .logo {
+        width: 100px;
+      }
+    }
+
+    .floating-shapes {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .shape {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .shape:nth-child(1) {
+      width: 80px;
+      height: 80px;
+      top: 10%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .shape:nth-child(2) {
+      width: 60px;
+      height: 60px;
+      top: 20%;
+      right: 10%;
+      animation-delay: 2s;
+    }
+
+    .shape:nth-child(3) {
+      width: 100px;
+      height: 100px;
+      bottom: 10%;
+      left: 15%;
+      animation-delay: 4s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(180deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <img src="./images/itlogo.png" alt="IT Skills Training Nepal Logo" class="logo">
+      <h2>Course Registration</h2>
+      <p>Join Nepal's Premier IT Skills Training Program</p>
+    </div>
+    
+    <form id="registrationForm" action="https://formspree.io/f/mvgqpkop" method="POST">
+      <div class="form-group">
+        <label for="name">Full Name <span class="required">*</span></label>
+        <input type="text" id="name" name="name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address <span class="required">*</span></label>
+        <input type="email" id="email" name="email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="contact">Contact Number <span class="required">*</span></label>
+        <input type="tel" id="contact" name="contact" required>
+      </div>
+
+      <div class="form-group">
+        <label>Select Course <span class="required">*</span></label>
+        <div class="course-grid">
+          <div class="course-option">
+            <input type="radio" id="python" name="course" value="Python Programming" required>
+            <div class="course-card">
+              <div class="course-icon">🐍</div>
+              <div class="course-name">Python Programming</div>
+            </div>
+          </div>
+          <div class="course-option">
+            <input type="radio" id="java" name="course" value="Java Programming">
+            <div class="course-card">
+              <div class="course-icon">☕</div>
+              <div class="course-name">Java Programming</div>
+            </div>
+          </div>
+          <div class="course-option">
+            <input type="radio" id="webdev" name="course" value="Web Development">
+            <div class="course-card">
+              <div class="course-icon">🌐</div>
+              <div class="course-name">Web Development</div>
+            </div>
+          </div>
+          <div class="course-option">
+            <input type="radio" id="fullstack" name="course" value="Full-stack Web Development">
+            <div class="course-card">
+              <div class="course-icon">💻</div>
+              <div class="course-name">Full-stack Web Development</div>
+            </div>
+          </div>
+          <div class="course-option">
+            <input type="radio" id="videoediting" name="course" value="Video Editing">
+            <div class="course-card">
+              <div class="course-icon">🎬</div>
+              <div class="course-name">Video Editing</div>
+            </div>
+          </div>
+          <div class="course-option">
+            <input type="radio" id="digitalmarketing" name="course" value="Digital Marketing">
+            <div class="course-card">
+              <div class="course-icon">📱</div>
+              <div class="course-name">Digital Marketing</div>
+            </div>
+          </div>
+          <div class="course-option">
+            <input type="radio" id="graphicdesign" name="course" value="Graphic Design">
+            <div class="course-card">
+              <div class="course-icon">🎨</div>
+              <div class="course-name">Graphic Design</div>
+            </div>
+          </div>
+          <div class="course-option">
+            <input type="radio" id="seo" name="course" value="SEO">
+            <div class="course-card">
+              <div class="course-icon">🔍</div>
+              <div class="course-name">SEO</div>
+            </div>
+          </div>
+          <div class="course-option">
+            <input type="radio" id="datascience" name="course" value="Data Science">
+            <div class="course-card">
+              <div class="course-icon">📊</div>
+              <div class="course-name">Data Science</div>
+            </div>
+          </div>
+          <div class="course-option">
+            <input type="radio" id="others" name="course" value="others">
+            <div class="course-card">
+              <div class="course-icon">💡</div>
+              <div class="course-name">Others</div>
+            </div>
+          </div>
+        </div>
+        
+        <div id="customCourseInput" class="custom-course-input">
+          <label for="customCourse">Please specify your course of interest <span class="required">*</span></label>
+          <input type="text" id="customCourse" name="customCourse" placeholder="Enter your desired course...">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Mode of Class <span class="required">*</span></label>
+        <div class="radio-group">
+          <div class="radio-option">
+            <input type="radio" id="online" name="mode" value="Online" required>
+            <span class="radio-label">🖥️ Online</span>
+          </div>
+          <div class="radio-option">
+            <input type="radio" id="physical" name="mode" value="Physical">
+            <span class="radio-label">🏢 Physical</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="timing">Preferred Timing <span class="required">*</span></label>
+        <input type="text" id="timing" name="timing" placeholder="e.g., 7:00 AM - 9:00 AM" required>
+      </div>
+
+      <div class="form-group">
+        <label for="shift">Shift Preference <span class="required">*</span></label>
+        <select id="shift" name="shift" required>
+          <option value="">--Choose Your Preferred Shift--</option>
+          <option value="Morning (6 AM - 12 PM)">🌅 Morning (6 AM - 12 PM)</option>
+          <option value="Day (12 PM - 6 PM)">☀️ Day (12 PM - 6 PM)</option>
+          <option value="Evening (6 PM - 10 PM)">🌆 Evening (6 PM - 10 PM)</option>
+        </select>
+      </div>
+
+      <!-- Hidden field for Formspree email customization -->
+      <input type="hidden" name="_subject" value="New Course Registration - IT Skills Training Nepal">
+      <input type="hidden" name="_replyto" id="replyto">
+
+      <button type="submit" class="submit-btn" id="submitBtn">
+        <span class="btn-text">Register Now</span>
+        <span class="loading">
+          <span class="spinner"></span> Submitting...
+        </span>
+      </button>
+
+      <div id="successMessage" class="success-message">
+        🎉 Registration submitted successfully! We'll contact you soon.
+      </div>
+
+      <div id="errorMessage" class="error-message">
+        ❌ Something went wrong. Please try again or contact us directly at itskillstrainingnepal@gmail.com
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Handle "Others" option functionality
+    document.querySelectorAll('input[name="course"]').forEach(radio => {
+      radio.addEventListener('change', function() {
+        const customInput = document.getElementById('customCourseInput');
+        const customCourseField = document.getElementById('customCourse');
+        
+        if (this.value === 'others') {
+          customInput.classList.add('show');
+          customCourseField.required = true;
+        } else {
+          customInput.classList.remove('show');
+          customCourseField.required = false;
+          customCourseField.value = '';
+        }
+      });
+    });
+
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      // Get form data
+      const formData = new FormData(this);
+      const data = Object.fromEntries(formData);
+      
+      // Check if "Others" is selected and custom course is provided
+      if (data.course === 'others' && (!data.customCourse || data.customCourse.trim() === '')) {
+        alert('Please specify your course of interest.');
+        return;
+      }
+      
+      // Simple validation
+      if (!data.name || !data.email || !data.contact || !data.course || !data.mode || !data.timing || !data.shift) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+
+      // Email validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(data.email)) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+
+      // Phone validation (basic)
+      const phoneRegex = /^[0-9\-\+\(\)\s]+$/;
+      if (!phoneRegex.test(data.contact)) {
+        alert('Please enter a valid contact number.');
+        return;
+      }
+
+      // Set reply-to email
+      document.getElementById('replyto').value = data.email;
+
+      // If "Others" is selected, update the course value to the custom course
+      if (data.course === 'others' && data.customCourse) {
+        // Create a hidden input for the actual course name
+        const hiddenCourseInput = document.createElement('input');
+        hiddenCourseInput.type = 'hidden';
+        hiddenCourseInput.name = 'course';
+        hiddenCourseInput.value = data.customCourse;
+        this.appendChild(hiddenCourseInput);
+        
+        // Remove the "others" value
+        document.getElementById('others').checked = false;
+      }
+
+      // Show loading state
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.classList.add('submitting');
+      submitBtn.disabled = true;
+
+      // Hide any previous messages
+      document.getElementById('successMessage').style.display = 'none';
+      document.getElementById('errorMessage').style.display = 'none';
+
+      // Create new FormData for submission
+      const submissionData = new FormData(this);
+
+      // Submit to Formspree
+      fetch('https://formspree.io/f/mvgqpkop', {
+        method: 'POST',
+        body: submissionData,
+        headers: {
+          'Accept': 'application/json'
+        }
+      })
+      .then(response => {
+        if (response.ok) {
+          // Show success message
+          document.getElementById('successMessage').style.display = 'block';
+          // Reset form
+          this.reset();
+          // Reset custom course input
+          document.getElementById('customCourseInput').classList.remove('show');
+          document.getElementById('customCourse').required = false;
+          // Scroll to top
+          window.scrollTo({top: 0, behavior: 'smooth'});
+        } else {
+          throw new Error('Form submission failed');
+        }
+      })
+      .catch(error => {
+        console.error('Error:', error);
+        document.getElementById('errorMessage').style.display = 'block';
+      })
+      .finally(() => {
+        // Reset button state
+        submitBtn.classList.remove('submitting');
+        submitBtn.disabled = false;
+      });
+    });
+
+    // Add smooth animations on input focus
+    document.querySelectorAll('input, select').forEach(element => {
+      element.addEventListener('focus', function() {
+        this.parentElement.style.transform = 'scale(1.02)';
+      });
+      
+      element.addEventListener('blur', function() {
+        this.parentElement.style.transform = 'scale(1)';
+      });
+    });
+
+    // Course selection animation
+    document.querySelectorAll('input[name="course"]').forEach(radio => {
+      radio.addEventListener('change', function() {
+        document.querySelectorAll('.course-card').forEach(card => {
+          card.style.transform = 'scale(1)';
+        });
+        if (this.checked) {
+          this.nextElementSibling.style.transform = 'scale(1.05)';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
